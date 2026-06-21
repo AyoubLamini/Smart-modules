@@ -402,7 +402,7 @@
     async function doubleClickOnElement(node)
     {
         ClickOnElementCenter(node);
-        await sleep(30);
+        await sleep(70);
         clickEquipButton();
     }
 

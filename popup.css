@@ -130,3 +130,63 @@ body {
     color: #484f58;
     font-weight: 500;
 }
+
+/* ── Language Select ── */
+.language-select-container {
+    margin-left: auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e6edf3;
+    padding: 6px 26px 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+}
+
+.lang-select:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.lang-select:focus {
+    border-color: #58a6ff;
+    background: rgba(22, 27, 34, 0.8);
+    box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.15);
+}
+
+.language-select-container::after {
+    content: "";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%237d8590" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    transition: transform 0.2s ease;
+}
+
+.language-select-container:focus-within::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.lang-select option {
+    background-color: #161b22;
+    color: #e6edf3;
+}
