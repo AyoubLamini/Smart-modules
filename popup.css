@@ -1,0 +1,132 @@
+/* ── Smart Prots Popup Styles ── */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 320px;
+    min-height: 100px;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(145deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+    color: #e6edf3;
+    overflow: hidden;
+}
+
+.popup-container {
+    padding: 20px;
+}
+
+/* ── Header ── */
+.popup-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.logo-container {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* Fallback when icon is missing — show "SP" text */
+.logo.logo-fallback {
+    display: none;
+}
+
+.logo-text-fallback {
+    display: none;
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.logo-container.no-icon .logo {
+    display: none;
+}
+
+.logo-container.no-icon .logo-text-fallback {
+    display: block;
+}
+
+.title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.title-block h1 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+}
+
+.version {
+    font-size: 11px;
+    color: #7d8590;
+    font-weight: 500;
+}
+
+
+
+
+/* ── Info Section ── */
+.info-section h2 {
+    font-size: 12px;
+    font-weight: 600;
+    color: #7d8590;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+}
+
+.info-section ol {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.info-section li {
+    font-size: 12.5px;
+    color: #9eaab6;
+    line-height: 1.5;
+}
+
+.info-section li strong {
+    color: #d2dce6;
+    font-weight: 600;
+}
+
+/* ── Footer ── */
+.popup-footer {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: center;
+}
+
+.footer-text {
+    font-size: 11px;
+    color: #484f58;
+    font-weight: 500;
+}
