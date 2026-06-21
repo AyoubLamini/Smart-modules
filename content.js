@@ -6,6 +6,39 @@
     const protModules = new Map();
     let slotsCount = 0;
 
+    const enText = [
+            "Select Fixed Modules (max 2)", 
+            "Select a module...", 
+            "Selected Modules", 
+            "None selected", 
+            "Enable Smart Prots", 
+            "Auto Quit Garage", 
+            "Display Equipped Prots", 
+            "Hotkeys", 
+            "Tab Menu Key (Statistics)", 
+            "Quick Garage Key", 
+            "Activate Smart Prots",
+            "Press key...",
+            "Conflict!"
+        ];
+
+        const ruText = [
+            "Выберите фиксированные модули (макс. 2)", 
+            "Выберите модуль...", 
+            "Выбранные модули", 
+            "Ничего не выбрано", 
+            "Включить Smart Prots", 
+            "Автоматически закрывать гараж", 
+            "Показывать установленные защиты", 
+            "Горячие клавиши", 
+            "Клавиша меню TAB (Статистика)", 
+            "Клавиша быстрого гаража", 
+            "Активировать Smart Prots",
+            "Нажмите клавишу...",
+            "Конфликт!"
+        ];
+        let text = enText; // default
+
     // ---- Per-account localStorage helpers ----
     let currentNickname = null; // Set once the username element is detected
 
@@ -566,6 +599,7 @@
         li.style.alignItems = "center";
 
         settingsMenu.appendChild(li);
+        
 
         // availableModules: derived from protModules (user's garage), minus already-selected ones
         function buildAvailableModules() {
@@ -611,7 +645,7 @@
             box-sizing: border-box;
         ">
             <!-- DROPDOWN -->
-            <p style="margin: 0 0 0.5em 0; opacity: 0.7; font-size: 0.875em;">Select Fixed Modules (max 2)</p>
+            <p style="margin: 0 0 0.5em 0; opacity: 0.7; font-size: 0.875em;">${text[0]}</p>
             <div style="position: relative; margin-bottom: 1.5em;">
                 <div id="sp-dropdown-control" style="
                     display: flex;
@@ -628,7 +662,7 @@
                     cursor: pointer;
                 ">
                     <div id="sp-dropdown-placeholder" style="display: flex; align-items: center; gap: 0.5em;">
-                        <span style="opacity: 0.6;">Select a module...</span>
+                        <span style="opacity: 0.6;">${text[1]}</span>
                     </div>
                     <div id="sp-dropdown-arrow" style="
                         width: 0;
@@ -653,7 +687,7 @@
             </div>
 
             <!-- SELECTED MODULES -->
-            <p style="margin: 0 0 0.5em 0; opacity: 0.7; font-size: 0.875em;">Selected Modules</p>
+            <p style="margin: 0 0 0.5em 0; opacity: 0.7; font-size: 0.875em;">${text[2]}</p>
             <div id="sp-selected-modules" style="
                 display: flex;
                 gap: 0.5em;
@@ -661,7 +695,7 @@
                 min-height: 3em;
                 align-items: center;
             ">
-                <span style="opacity: 0.4; font-size: 0.875em;">None selected</span>
+                <span style="opacity: 0.4; font-size: 0.875em;">${text[3]}</span>
             </div>
 
             <div style="background-color: rgba(255,255,255,0.1); height: 0.063em; margin-bottom: 1.5em;"></div>
@@ -675,7 +709,7 @@
                 margin-bottom: 1.5em;
                 min-height: 2.25em;
             ">
-                <label style="color: white;">Enable Smart Prots</label>
+                <label style="color: white;">${text[4]}</label>
                 <span id="sp-toggle" style="
                     width: 2.75em;
                     height: 1.5em;
@@ -702,7 +736,7 @@
                 margin-bottom: 1.5em;
                 min-height: 2.25em;
             ">
-                <label style="color: white;">Auto Quit Garage</label>
+                <label style="color: white;">${text[5]}</label>
                 <span id="sp-autoquit-toggle" style="
                     width: 2.75em;
                     height: 1.5em;
@@ -729,7 +763,7 @@
                 margin-bottom: 1.5em;
                 min-height: 2.25em;
             ">
-                <label style="color: white;">Display Equipped Prots</label>
+                <label style="color: white;">${text[6]}</label>
                 <span id="sp-displayprots-toggle" style="
                     width: 2.75em;
                     height: 1.5em;
@@ -748,7 +782,7 @@
             <div style="background-color: rgba(255,255,255,0.1); height: 0.063em; margin-bottom: 1.5em;"></div>
 
             <!-- HOTKEY RECORDERS -->
-            <p style="margin: 0 0 0.5em 0; opacity: 0.7; font-size: 0.875em;">Hotkeys</p>
+            <p style="margin: 0 0 0.5em 0; opacity: 0.7; font-size: 0.875em;">${text[7]}</p>
             <div id="sp-hotkeys" style="display: flex; flex-direction: column; gap: 0.5em; margin-bottom: 1.5em;"></div>
         </div>
     `;
@@ -808,7 +842,7 @@
             container.innerHTML = "";
 
             if (selectedModules.length === 0) {
-                container.innerHTML = `<span style="opacity: 0.4; font-size: 0.875em;">None selected</span>`;
+                container.innerHTML = `<span style="opacity: 0.4; font-size: 0.875em;">${text[3]}</span>`;
                 return;
             }
 
@@ -964,9 +998,9 @@
 
         // ---- HOTKEY LOGIC ----
         const hotkeys = [
-            { id: "hk_stats",    label: "Tab Menu Key (Statistics)" },
-            { id: "hk_garage",   label: "Quick Garage Key" },
-            { id: "hk_activate", label: "Activate Smart Prots" },
+            { id: "hk_stats",    label: text[8] },
+            { id: "hk_garage",   label: text[9] },
+            { id: "hk_activate", label: text[10] },
         ];
 
         function renderHotkeys() {
@@ -1026,7 +1060,7 @@
                         recordingInput.style.borderColor = "rgba(255, 255, 255, 0.2)";
                     }
                     recordingInput = keyInput;
-                    keyInput.textContent = "Press key...";
+                    keyInput.textContent = text[11];
                     keyInput.style.borderColor = "rgba(255, 200, 0, 0.8)";
                 });
 
@@ -1048,7 +1082,7 @@
                 const garageKey = spGet('hk_garage');
                 if ((statsKey && pressedKey.toUpperCase() === statsKey.toUpperCase()) ||
                     (garageKey && pressedKey.toUpperCase() === garageKey.toUpperCase())) {
-                    recordingInput.textContent = "Conflict!";
+                    recordingInput.textContent = text[12];
                     recordingInput.style.borderColor = "rgba(255, 60, 60, 0.8)";
                     setTimeout(() => {
                         if (recordingInput) return;
@@ -1267,6 +1301,13 @@
         init();
     }
 
+    function detectLanguage() {
+        const element = document.querySelector(".PrimaryMenuItemComponentStyle-itemName");
+        if (element.textContent.trim() === "КОНТЕЙНЕРЫ") {
+            text = ruText;
+        }
+    }
+
     // Try immediately (element might already exist)
     const immediateNick = extractNickname();
     if (immediateNick) {
@@ -1278,6 +1319,7 @@
             if (nick) {
                 nicknameObserver.disconnect();
                 onNicknameDetected(nick);
+                detectLanguage(); // Call detectLanguage after nickname is detected
             }
         });
         nicknameObserver.observe(document.documentElement, { childList: true, subtree: true });
